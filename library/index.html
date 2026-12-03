@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263f35"><meta name="description" content="فهرست خوانش‌های تحلیلی کتابخانه">
+<title>کتابخانه | Book-Radar</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700;800;900&display=swap');
+:root{--bg:#f4efe5;--paper:#fbf8f1;--ink:#292b29;--muted:#77766f;--green:#263f35;--green2:#385748;--rust:#c47c5a;--line:#ded7ca;--soft:#eee8dc;--shadow:0 14px 40px #292b2910}
+[data-theme=dark]{--bg:#171e1a;--paper:#202923;--ink:#eee9dd;--muted:#a8aa9f;--green:#c2d1bf;--green2:#8eaa92;--rust:#d99877;--line:#39463d;--soft:#29342d;--shadow:0 14px 40px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Vazirmatn',sans-serif;font-weight:400;line-height:1.9}.wrap{max-width:1100px;margin:auto;padding:0 22px}.top{height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;gap:11px;align-items:center;font-weight:800}.mark{width:36px;height:36px;background:var(--green);color:var(--bg);display:grid;place-items:center;border-radius:9px;font-size:20px}.top small{display:block;color:var(--muted);font-size:10px;font-weight:300;letter-spacing:1px}.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;min-height:42px;padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer}.btn:hover{border-color:var(--green2);background:var(--soft)}.hero{margin:25px 0 22px;border-radius:18px;overflow:hidden;background:var(--green);color:#f4efe5;padding:32px 38px;box-shadow:var(--shadow)}.eyebrow{font-size:11px;font-weight:300;letter-spacing:2px;opacity:.7}.hero h1{font-size:clamp(32px,5vw,54px);font-weight:900;line-height:1.4;margin:14px 0 0}.hero p{margin:10px 0 0;font-weight:300;opacity:.85;max-width:40em}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;padding-bottom:40px}a.card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .18s,border-color .18s}a.card:hover{border-color:var(--green2);transform:translateY(-2px)}.tag{font-size:10px;letter-spacing:1.2px;color:var(--rust);font-weight:700}.card h2{font-size:22px;font-weight:800;margin:10px 0 6px;color:var(--green2);line-height:1.5}.card .author{font-size:14px;color:var(--muted);font-weight:400}.card p{font-size:13px;margin:12px 0 0;color:var(--ink)}.footer{padding:10px 0 40px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;border-top:1px solid var(--line)}
+@media(max-width:760px){.wrap{padding:0 13px}.hero{padding:25px 23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="mark">ب</div><div>کتابخانه<small>READING ROOM · BOOK-RADAR</small></div></div><button class="btn" id="theme" type="button" aria-label="تغییر پوسته">◐</button></header>
+<section class="hero"><div class="eyebrow">PERSIAN EDITORIAL READERS</div><h1>فهرست کتاب‌ها</h1><p>خوانش‌های تحلیلی فارسی، با همان طراحی اتاق مطالعه. کتاب اول همچنان در نشانی اصلی سایت در دسترس است.</p></section>
+<div class="grid">
+<a class="card" href="../"><span class="tag">BOOK 001</span><h2>فرضیه خوشبختی</h2><div class="author">جاناتان هایت</div><p>خوانش تعاملی در همان نشانی اصلی سایت؛ مسیر /happiness-hypothesis/ هم به همین صفحه می‌رسد.</p></a>
+<a class="card" href="../sapiens/"><span class="tag">BOOK 002</span><h2>انسان خردمند</h2><div class="author">یووال نوح هراری</div><p>تاریخ مختصر بشر؛ از انقلاب شناختی تا آیندهٔ انسان.</p></a>
+<a class="card" href="../atomic-habits/"><span class="tag">BOOK 003</span><h2>عادت‌های اتمی</h2><div class="author">جیمز کلیر</div><p>عادت‌های کوچک، هویت، و چهار قانون تغییر رفتار.</p></a>
+<a class="card" href="../ikigai/"><span class="tag">BOOK 004</span><h2>ایکیگای</h2><div class="author">هکتور گارسیا و فرانسسک میرایس</div><p>دلیل برخاستن، اوکیناوا، و عادت‌های عمر بلند.</p></a>
+<a class="card" href="../essentialism/"><span class="tag">BOOK 005</span><h2>اصل‌گرایی</h2><div class="author">گرگ مک‌کیون</div><p>کمتر اما بهتر: کاوش، حذف، و اجرای امر حیاتی.</p></a>
+</div>
+<footer class="footer"><span>کتابخانه · خواندن برای بهتر اندیشیدن</span><span>BOOK-RADAR · EDITORIAL READING</span></footer>
+</div>
+<script>
+const btn=document.getElementById('theme');
+if(localStorage.getItem('library-theme'))document.documentElement.dataset.theme=localStorage.getItem('library-theme');
+btn.onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'':'dark';localStorage.setItem('library-theme',document.documentElement.dataset.theme)};
+</script>
+</body></html>

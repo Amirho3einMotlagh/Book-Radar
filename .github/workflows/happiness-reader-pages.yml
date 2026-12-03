@@ -1,9 +1,14 @@
-name: Deploy Happiness Hypothesis Reader
+name: Deploy Book-Radar Pages
 on:
   push:
     branches: [main]
     paths:
       - 'happiness-hypothesis/**'
+      - 'sapiens/**'
+      - 'atomic-habits/**'
+      - 'ikigai/**'
+      - 'essentialism/**'
+      - 'library/**'
       - '.github/workflows/happiness-reader-pages.yml'
   workflow_dispatch:
 permissions:
@@ -22,13 +27,26 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Assemble site
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site/happiness-hypothesis _site/sapiens _site/atomic-habits _site/ikigai _site/essentialism _site/library
+          # Keep the existing Pages root URL serving Happiness Hypothesis.
+          cp happiness-hypothesis/index.html _site/index.html
+          cp happiness-hypothesis/index.html _site/happiness-hypothesis/index.html
+          cp sapiens/index.html _site/sapiens/index.html
+          cp atomic-habits/index.html _site/atomic-habits/index.html
+          cp ikigai/index.html _site/ikigai/index.html
+          cp essentialism/index.html _site/essentialism/index.html
+          cp library/index.html _site/library/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-          path: happiness-hypothesis
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
